@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отчёт прогона · демо</title>
+<style>
+body{background:#08181b;color:#e9f4f0;font:15px/1.6 Manrope,system-ui,sans-serif;margin:0;padding:40px 22px}
+.w{max-width:860px;margin:0 auto}h1{font-size:26px;margin:0 0 6px}
+.m{color:#9db8b6;font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:26px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8aa3a8;text-align:left;padding:10px 12px;border-bottom:1px solid #2a4c52}
+td{padding:9px 12px;border-bottom:1px solid #1d3a3f}
+.b{font-family:ui-monospace,monospace;font-size:11px;padding:3px 10px;border-radius:999px}
+.p{background:rgba(143,240,60,.14);color:#8ff03c;border:1px solid rgba(143,240,60,.4)}
+.w2{background:rgba(255,176,32,.14);color:#ffb020;border:1px solid rgba(255,176,32,.4)}
+.f{background:rgba(255,77,94,.14);color:#ff4d5e;border:1px solid rgba(255,77,94,.4)}
+a{color:#38c3ff}
+</style></head><body><div class="w">
+<h1>Отчёт прогона API-тестов</h1>
+<div class="m">демо-образец · цель jsonplaceholder · 16 проверок · 15 pass / 1 warn · 2.41 s · заменится первым реальным прогоном python tasks.py test</div>
+<table><thead><tr><th>Проверка</th><th>Объём</th><th>Статус</th></tr></thead><tbody>
+<tr><td>health · сервис отвечает</td><td>smoke</td><td><span class="b p">pass</span></td></tr>
+<tr><td>unknown path · 404</td><td>smoke</td><td><span class="b p">pass</span></td></tr>
+<tr><td>time budget · &lt; 2000 ms</td><td>smoke</td><td><span class="b p">pass</span></td></tr>
+<tr><td>content-type · application/json</td><td>contract</td><td><span class="b p">pass</span></td></tr>
+<tr><td>list shape · массив или items</td><td>contract</td><td><span class="b p">pass</span></td></tr>
+<tr><td>pagination · page/limit не ломает</td><td>contract</td><td><span class="b p">pass</span></td></tr>
+<tr><td>error body · структурированный 404</td><td>contract</td><td><span class="b p">pass</span></td></tr>
+<tr><td>referential · posts → users</td><td>integrity</td><td><span class="b p">pass</span></td></tr>
+<tr><td>referential · comments → posts</td><td>integrity</td><td><span class="b p">pass</span></td></tr>
+<tr><td>filter · userId консистентен</td><td>integrity</td><td><span class="b p">pass</span></td></tr>
+<tr><td>unique ids · без дублей</td><td>integrity</td><td><span class="b p">pass</span></td></tr>
+<tr><td>email format · regex</td><td>integrity</td><td><span class="b p">pass</span></td></tr>
+<tr><td>anon · 401/403 без токена</td><td>negative</td><td><span class="b p">pass</span></td></tr>
+<tr><td>invalid payload · 400/422</td><td>negative</td><td><span class="b p">pass</span></td></tr>
+<tr><td>unsupported method · safe</td><td>negative</td><td><span class="b p">pass</span></td></tr>
+<tr><td>double delete · без 5xx</td><td>negative</td><td><span class="b w2">warn</span></td></tr>
+</tbody></table>
+<p class="m">warn: мок не персистит удаление — особенность стенда, зафиксировано в cases/BUG-001.md. <a href="/">← витрина</a></p>
+</div></body></html>

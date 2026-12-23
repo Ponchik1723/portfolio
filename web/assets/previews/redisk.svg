@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="redisk preview">
+<defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12222a"/><stop offset="1" stop-color="#08181b"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#rb)"/>
+<g font-family="monospace" font-size="15" fill="#9db8b6"><text x="40" y="52">redisk · windows cleanup</text><text x="40" y="322">dry-run · freed 18.4 GB · report.md</text></g>
+<circle cx="200" cy="190" r="86" fill="none" stroke="#1d3a3f" stroke-width="22"/>
+<circle cx="200" cy="190" r="86" fill="none" stroke="url(#ring)" stroke-width="22" stroke-dasharray="380 540" stroke-linecap="round" transform="rotate(-90 200 190)"/>
+<g font-family="monospace" font-size="26" fill="#f2ead9" text-anchor="middle"><text x="200" y="182">70%</text><text x="200" y="212" font-size="12" fill="#9db8b6">used</text></g>
+<g font-family="monospace" font-size="13">
+<rect x="360" y="110" width="240" height="30" rx="6" fill="#0f2a2e"/><text x="372" y="130" fill="#8ff03c">+ temp/ 12.1 GB</text>
+<rect x="360" y="150" width="240" height="30" rx="6" fill="#0f2a2e"/><text x="372" y="170" fill="#8ff03c">+ cache/ 4.9 GB</text>
+<rect x="360" y="190" width="240" height="30" rx="6" fill="#0f2a2e"/><text x="372" y="210" fill="#ffb020">! system/ protected</text>
+<rect x="360" y="230" width="240" height="30" rx="6" fill="#0f2a2e"/><text x="372" y="250" fill="#ff4d5e">- denied: 2 paths</text>
+</g>
+</svg>

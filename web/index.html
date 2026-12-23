@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антон Тамбовцев — QA-автоматизация и техническая документация</title>
+<meta name="description" content="Портфолио: универсальные API-автотесты, документация по ГОСТ 34/19, матрица трассировки. Воронеж / удалённо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="dot"></span>АТ<span style="color:var(--slate);font-weight:500">/portfolio</span></a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#projects">Проекты</a><a href="#qa">QA-лаборатория</a><a href="#docs">Документация</a><a href="#trace">Трассировка</a><a href="#contact">Контакты</a>
+    </div>
+    <button class="nav-cta" onclick="location.hash='#contact'">Связаться</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="aurora" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker"><span class="st"></span>открыт к предложениям · воронеж / удалённо</span>
+      <h1>Антон Тамбовцев<span class="l2">QA-автоматизация</span><span class="l3">и документация по ГОСТ</span></h1>
+      <p class="lede">Превращаю обращения в <b>воспроизводимые сценарии</b>, сценарии — в <b>автотесты</b>, а требования — в <b>документы по ГОСТ 34 и 19</b>. Год в поддержке инструментов Яндекса: локализация дефектов, баг-репорты, контроль исправлений.</p>
+      <div class="hero-cta">
+        <button class="btn btn-p" onclick="location.hash='#qa'">▶ Запустить прогон тестов</button>
+        <button class="btn btn-s" onclick="location.hash='#docs'">Читать документацию</button>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><div class="n" id="st-proj">0</div><div class="t">продукта</div></div>
+        <div class="stat rv"><div class="n" id="st-docs">0</div><div class="t">документа</div></div>
+        <div class="stat rv"><div class="n" id="st-tests">0</div><div class="t">проверок API</div></div>
+        <div class="stat rv"><div class="n" id="st-req">0</div><div class="t">требований F</div></div>
+      </div>
+    </div>
+    <div class="term rv" aria-label="Пример прогона автотестов">
+      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>pytest · qa/reports</span></div>
+      <div class="term-body" id="heroterm"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">01 / ПРОДУКТЫ</span><h2>Проекты, на которых живёт документация</h2></div>
+      <p>Код продуктов приватный. Публичны артефакты: превью, документы, тест-кейсы, автотесты и отчёты. Состав витрины управляется локальной админкой.</p>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="qa" class="pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">02 / QA-ЛАБОРАТОРИЯ</span><h2>Универсальный прогон: наведи на любой API</h2></div>
+      <p>Один набор smoke / contract / data-integrity / negative работает против любой цели. Меняйте цель, объём и скорость — результат пересчитывается сразу.</p>
+    </div>
+    <div class="lab">
+      <aside class="panel rv" aria-label="Панель управления прогоном">
+        <h3><span class="led" id="led"></span>Пульт прогона</h3>
+        <div class="ctl"><label for="target">Цель</label>
+          <select id="target">
+            <option value="jsonplaceholder">JSONPlaceholder · мок-данные</option>
+            <option value="booker">Restful Booker · бронирования</option>
+            <option value="countries">REST Countries · справочник</option>
+            <option value="frankfurter">Frankfurter · курсы валют</option>
+          </select></div>
+        <div class="ctl"><label>Объём проверок</label>
+          <div class="toggles">
+            <label class="tg"><input type="checkbox" id="sc-smoke" checked><span class="sw"></span>Smoke · доступность</label>
+            <label class="tg"><input type="checkbox" id="sc-contract" checked><span class="sw"></span>Contract · схема и коды</label>
+            <label class="tg"><input type="checkbox" id="sc-integrity" checked><span class="sw"></span>Data-integrity · связность</label>
+            <label class="tg"><input type="checkbox" id="sc-negative" checked><span class="sw"></span>Negative · ошибки и авторизация</label>
+          </div></div>
+        <div class="ctl"><label for="speed">Скорость прогона <span class="rangeval" id="speedval">×1.0</span></label>
+          <input type="range" id="speed" min="0.4" max="3" step="0.2" value="1"></div>
+        <div class="ctl"><label>Инъекция дефекта</label>
+          <div class="toggles"><label class="tg"><input type="checkbox" id="chaos"><span class="sw"></span>Подсыпать failures в прогон</label></div></div>
+        <div class="ctl"><label for="seed">Зерно выборки <span class="rangeval" id="seedval">#4217</span></label>
+          <input type="text" id="seed" value="4217" inputmode="numeric"></div>
+        <div class="runrow"><button class="btn btn-p" id="run">▶ Прогнать</button><button class="btn btn-stop" id="stop" disabled>■ Стоп</button></div>
+        <div class="runrow"><button class="btn btn-ghost" id="rand">⟳ Случайное зерно</button><button class="btn btn-ghost" id="reset">Сброс</button></div>
+        <div class="runrow"><button class="btn btn-s" id="exp-md" disabled>↓ Отчёт .md</button><button class="btn btn-s" id="exp-json" disabled>↓ .json</button></div>
+      </aside>
+      <div class="lab-right">
+        <div class="runhead rv">
+          <div class="donut">
+            <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+              <circle cx="56" cy="56" r="46" fill="none" stroke="#1d3a3f" stroke-width="13"></circle>
+              <circle id="d-pass" cx="56" cy="56" r="46" fill="none" stroke="#8ff03c" stroke-width="13" stroke-dasharray="0 289"></circle>
+              <circle id="d-warn" cx="56" cy="56" r="46" fill="none" stroke="#ffb020" stroke-width="13" stroke-dasharray="0 289"></circle>
+              <circle id="d-fail" cx="56" cy="56" r="46" fill="none" stroke="#ff4d5e" stroke-width="13" stroke-dasharray="0 289"></circle>
+            </svg>
+            <div class="ctr"><b id="d-pct">—</b><span>успех</span></div>
+          </div>
+          <div>
+            <div class="legend">
+              <span><i style="background:var(--pass)"></i>pass <b id="c-pass">0</b></span>
+              <span><i style="background:var(--warn)"></i>warn <b id="c-warn">0</b></span>
+              <span><i style="background:var(--fail)"></i>fail <b id="c-fail">0</b></span>
+            </div>
+            <div class="counters"><span>цель <b id="c-target">—</b></span><span>проверок <b id="c-total">0</b></span><span>время <b id="c-time">0.0s</b></span><span>статус <b id="c-state">ожидание</b></span></div>
+          </div>
+        </div>
+        <div class="logbox rv">
+          <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span id="loglabel">stdout · ожидание запуска</span></div>
+          <div class="term-body" id="log"><span class="dim">Нажмите «Прогнать» — набор адаптируется под выбранную цель и объём.</span></div>
+        </div>
+        <div class="rtable rv"><div class="scroll">
+          <table aria-label="Результаты проверок"><thead><tr><th>Проверка</th><th>Объём</th><th>Статус</th><th>Наблюдение</th></tr></thead>
+          <tbody id="rtbody"><tr><td colspan="4" style="color:var(--slate)">Результатов пока нет.</td></tr></tbody></table>
+        </div></div>
+        <div class="envbox rv"><code>BASE_URL=… RESOURCE_PATH=… AUTH_TOKEN=…  pytest -m "smoke or contract"</code>
+          <button class="mini" id="copyenv" style="flex:none">Скопировать команду</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">03 / БУМАЖНЫЙ КОНТУР</span><h2>Документация по ГОСТ 34 и 19</h2></div>
+      <p>Исходники в Markdown, экспорт в PDF и DOCX со стилями Word, версии и лист регистрации изменений. Объект — baby-tracker.</p>
+    </div>
+    <div class="doclayout">
+      <div class="docindex rv"><input type="text" id="docsearch" placeholder="Поиск по документам…" aria-label="Поиск по документам"><div id="didx"></div></div>
+      <div class="sheets" id="sheets"></div>
+    </div>
+  </div>
+</section>
+
+<section id="trace" class="pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">04 / ТРАССИРОВКА</span><h2>Требование → тест-кейс → автотест</h2></div>
+      <p>Каждое требование F1–F11 связано с тест-кейсом ПМИ и автотестом. Клик по строке открывает карточку связи.</p>
+    </div>
+    <div class="cov rv" id="cov"></div>
+    <div class="tracewrap rv"><div class="scroll">
+      <table aria-label="Матрица трассировки"><thead><tr><th>ID</th><th>Требование</th><th>Тест-кейс</th><th>Автотест</th><th>Покрытие</th></tr></thead>
+      <tbody id="tbody"></tbody></table>
+    </div><div class="hint">// клик по строке — карточка требования, шаги тест-кейса и код автотеста</div></div>
+  </div>
+</section>
+
+<section id="contact" class="pad">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="idx">05 / ОПЫТ И СВЯЗЬ</span><h2>Откуда взялся этот подход</h2></div></div>
+    <div class="timeline">
+      <div class="tl rv"><span class="when">ДЕК 2025 — НОЯ 2026</span><h3>Яндекс · поддержка сотрудников</h3><p>Проверка работоспособности внутренних инструментов, воспроизведение и локализация дефектов, баг-репорты в разработку, контроль исправлений, база знаний.</p></div>
+      <div class="tl rv"><span class="when">ОКТ 2024 — ИЮН 2025</span><h3>AliExpress Россия · поддержка</h3><p>Разбор обращений пользователей в чате, диагностика типовых сценариев, эскалация по регламенту, работа с инструкциями.</p></div>
+      <div class="tl rv"><span class="when">2022</span><h3>Медицинский колледж · фельдшер</h3><p>Доменное преимущество для медтеха: понимаю процессы медорганизаций и цену ошибки в данных о здоровье.</p></div>
+    </div>
+    <div class="skillrow rv">
+      <span class="sk ok">Git</span><span class="sk ok">SQL</span><span class="sk ok">API</span><span class="sk ok">HTML</span><span class="sk ok">PostgreSQL</span><span class="sk ok">JavaScript</span>
+      <span class="sk">pytest + requests</span><span class="sk">ГОСТ 34 / 19</span><span class="sk">тест-дизайн</span><span class="sk">FastAPI · SQLite</span><span class="sk">CI / GitHub Actions</span>
+    </div>
+    <div class="contactcard rv">
+      <div>
+        <h2>Готов к проектной работе и удалёнке</h2>
+        <p>Ищу команду, где документация и тесты — часть процесса, а не подвиг по ночам. Отвечаю в течение дня, тестовое делаю в срок.</p>
+        <div class="hero-cta" style="margin-top:0">
+          <button class="btn btn-p" id="copymail">✉ Скопировать почту</button>
+          <a class="btn btn-s" href="https://github.com/Ponchik1723" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="crows">
+        <div class="crow"><span class="k">почта</span><span class="v">tambovtsev.tosha@yandex.com</span><button data-copy="tambovtsev.tosha@yandex.com">copy</button></div>
+        <div class="crow"><span class="k">github</span><span class="v">github.com/Ponchik1723</span><button data-copy="https://github.com/Ponchik1723">copy</button></div>
+        <div class="crow"><span class="k">город</span><span class="v">Воронеж · удалённо по РФ</span></div>
+        <div class="crow"><span class="k">формат</span><span class="v">полная занятость · ТК РФ</span></div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="wrap"><span>© 2026 Антон Тамбовцев · портфолио v1.2</span><span>витрина управляется админкой /admin · один источник данных</span></div></footer>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <header><h3 id="dtitle">Карточка</h3><button class="x" id="dclose" aria-label="Закрыть">✕</button></header>
+  <div class="body" id="dbody"></div>
+  <footer><button class="btn btn-p" id="dload" style="flex:1;justify-content:center">↓ Скачать .md</button><button class="btn btn-s" id="dcopy">Скопировать текст</button></footer>
+</aside>
+<div class="toast" id="toast"><span class="i">✓</span><span id="toastmsg"></span><button id="toastact" hidden>Отменить</button></div>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "baby-tracker",
+      "name": "baby-tracker",
+      "tag": "ПРОДУКТ · 2026",
+      "desc": "Трекер сна и кормлений ребёнка. FastAPI + SQLite, валидация интервалов, экспорт CSV. Объект всей документации и матрицы трассировки.",
+      "stack": ["FastAPI", "SQLite", "pytest"],
+      "status": "private",
+      "accent": "teal",
+      "docs": ["tz", "ug", "pmi", "ag"],
+      "tests": 11,
+      "repo": "",
+      "demo": "",
+      "preview": "assets/previews/baby-tracker.svg",
+      "featured": true,
+      "updatedAt": "2026-11-23T12:00:00Z"
+    },
+    {
+      "id": "habit-planner",
+      "name": "habit-planner",
+      "tag": "ПРОДУКТ · 2026",
+      "desc": "Трекер привычек и задач: серии, напоминания, недельная статистика. Второй контур для проверки универсальности smoke-набора.",
+      "stack": ["Python", "Web UI", "SQLite"],
+      "status": "private",
+      "accent": "info",
+      "docs": ["ug"],
+      "tests": 6,
+      "repo": "",
+      "demo": "",
+      "preview": "assets/previews/habit-planner.svg",
+      "featured": false,
+      "updatedAt": "2026-11-21T09:30:00Z"
+    },
+    {
+      "id": "redisk",
+      "name": "redisk",
+      "tag": "УТИЛИТА · WINDOWS",
+      "desc": "Утилита очистки диска для Windows: анализ занятости диска, dry-run режим, отчёт об освобождённом месте. Кейс негативных сценариев и прав доступа.",
+      "stack": ["Windows", "Desktop", "CLI"],
+      "status": "private",
+      "accent": "warn",
+      "docs": ["ug"],
+      "tests": 4,
+      "repo": "",
+      "demo": "",
+      "preview": "assets/previews/redisk.svg",
+      "featured": false,
+      "updatedAt": "2026-11-18T16:45:00Z"
+    }
+  ]
+}

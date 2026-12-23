@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка портфолио · проекты и превью</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="abar">
+  <a class="logo" href="/"><span class="dot"></span>АТ<span style="color:var(--slate);font-weight:500">/admin</span></a>
+  <input type="text" id="q" placeholder="Поиск: имя, описание, стек…" aria-label="Поиск проектов">
+  <select id="f-status" aria-label="Фильтр по статусу"><option value="all">все статусы</option><option value="private">приватные</option><option value="public">публичные</option></select>
+  <select id="f-accent" aria-label="Фильтр по акценту"><option value="all">все акценты</option><option value="teal">teal</option><option value="info">info</option><option value="mag">magenta</option><option value="warn">amber</option></select>
+  <select id="sort" aria-label="Сортировка"><option value="order">порядок</option><option value="name">имя</option><option value="updated">обновлено</option><option value="tests">тесты</option></select>
+  <button class="abtn" id="dir" title="Направление сортировки">↓</button>
+  <span class="sp"></span>
+  <button class="abtn hide-s" id="viewsbtn">Виды</button>
+  <button class="abtn hide-s" id="exp">↓ Экспорт</button>
+  <button class="abtn hide-s" id="impbtn">↑ Импорт</button>
+  <input type="file" id="imp" accept="application/json" hidden>
+  <a class="abtn" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+  <button class="abtn p" id="new">+ Проект</button>
+</header>
+
+<div class="viewpop" id="viewpop">
+  <h4>Сохранённые виды</h4>
+  <input type="text" id="viewname" placeholder="Название вида…">
+  <button class="abtn p" id="viewsave" style="width:100%;margin-bottom:10px">Сохранить текущий вид</button>
+  <div id="viewlist"></div>
+</div>
+
+<main class="amain">
+  <div class="offline" id="offline">Сервер недоступен. Запустите <span class="mono">python tools/serve.py</span> и обновите страницу — админка работает через локальный API.</div>
+  <div class="atools">
+    <span class="lbl">перетаскивайте строки для порядка</span>
+    <span class="sp" style="flex:1"></span>
+    <label class="tg" style="font-size:12.5px"><input type="checkbox" id="selall"><span class="sw"></span>выбрать все</label>
+  </div>
+  <div class="bulkbar" id="bulkbar"><span id="bulkcount">0 выбрано</span>
+    <button class="abtn d" id="bulkdel">Удалить выбранные</button>
+    <button class="abtn" id="bulkclear">Снять выделение</button>
+  </div>
+  <div class="rows" id="rows"></div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <header><h3 id="dtitle">Проект</h3><button class="x" id="dclose" aria-label="Закрыть">✕</button></header>
+  <div class="body" id="dbody"></div>
+  <footer id="dfoot"></footer>
+</aside>
+<div class="toast" id="toast"><span class="i">✓</span><span id="toastmsg"></span><button id="toastact" hidden>Отменить</button></div>
+<script src="admin.js"></script>
+</body>
+</html>

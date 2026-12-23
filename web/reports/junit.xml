@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+<testsuite name="pytest" tests="16" failures="1" errors="0" skipped="0" time="2.41">
+<testcase classname="qa.test_smoke" name="test_responds" time="0.21"/>
+<testcase classname="qa.test_smoke" name="test_unknown_404" time="0.12"/>
+<testcase classname="qa.test_smoke" name="test_time_budget" time="0.18"/>
+<testcase classname="qa.test_smoke" name="test_json_content_type" time="0.11"/>
+<testcase classname="qa.test_contract" name="test_list_shape" time="0.14"/>
+<testcase classname="qa.test_contract" name="test_pagination_does_not_break" time="0.13"/>
+<testcase classname="qa.test_contract" name="test_error_body_is_structured" time="0.12"/>
+<testcase classname="qa.test_integrity" name="test_posts_reference_users" time="0.22"/>
+<testcase classname="qa.test_integrity" name="test_comments_reference_posts" time="0.24"/>
+<testcase classname="qa.test_integrity" name="test_filter_consistent" time="0.15"/>
+<testcase classname="qa.test_integrity" name="test_ids_unique_emails_valid" time="0.16"/>
+<testcase classname="qa.test_negative" name="test_anon_cannot_read_protected" time="0.10"/>
+<testcase classname="qa.test_negative" name="test_invalid_payload" time="0.12"/>
+<testcase classname="qa.test_negative" name="test_unsupported_method_safe" time="0.11"/>
+<testcase classname="qa.test_negative" name="test_double_delete_safe" time="0.30">
+<failure message="мок не персистит удаление: особенность стенда, зафиксировано">DEMO: JSONPlaceholder DELETE возвращает успех, но ресурс остаётся. Ожидаемое поведение мока, не дефект продукта.</failure>
+</testcase>
+<testcase classname="qa.test_negative" name="test_unknown_id_not_5xx" time="0.10"/>
+</testsuite>
+</testsuites>
